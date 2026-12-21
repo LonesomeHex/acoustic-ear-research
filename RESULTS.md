@@ -1,6 +1,8 @@
 # Acoustic Ear — Public Results Notes
 
-Last updated: September 24, 2026.
+Last updated: December 21, 2026.
+
+The September baseline notes are retained below. [December development update](#december-2026--ae35w-incremental-replay) is separate from those controlled baseline scores.
 
 This file is a public, sanitized summary of measured project evidence. Raw recordings, private development paths, restricted data, credentials, and internal machine artifacts are intentionally omitted.
 
@@ -90,7 +92,7 @@ The project also includes:
 
 ## What is not claimed
 
-Acoustic Ear does not currently claim:
+At the September checkpoint, Acoustic Ear did not claim:
 
 - state-of-the-art transcription
 - reliable transcription of natural songs
@@ -100,4 +102,45 @@ Acoustic Ear does not currently claim:
 - a CPU/GPU speedup
 - completed training or fine-tuning
 
-The project is still in controlled characterization. The purpose of publishing these early results is to make later improvements auditable rather than impressive-looking.
+The purpose of preserving these early results is to make later improvements auditable rather than impressive-looking.
+
+
+## December 2026 — AE35W incremental replay
+
+The following are reported local development measurements from the AE35W research handoff. Full run artifacts and recordings remain private; the public summary has not independently reproduced these measurements. No model was promoted into the application.
+
+### Research question
+
+Can ordinary microphone audio be processed incrementally, while preserving sufficient accuracy to provide meaningful musical feedback? A controlled replay tests the processing pipeline, not the entire physical microphone-to-display path.
+
+### Incremental processing
+
+- 10 ms audio intervals; 47,498 intervals tested per mode.
+- Zero reported missed processing deadlines; typical processing time 0.64–0.74 ms, maximum 2.68 ms.
+- 39/39 recording/mode comparisons succeeded, running on CPU without additional GPU training.
+- Actual physical microphone-to-screen latency remains unmeasured.
+
+### Same-recording development comparison
+
+| System | Note F1 | Complete chords | False detections/min | Median software feedback |
+|---|---:|---:|---:|---:|
+| Historical v3.4 offline | 87.85% | 59.82% | 16.29 | Offline |
+| Previous raw model | 65.29% | 13.29% | 6.53 | 99 ms |
+| Causal adaptive | 70.36% | 27.69% | 52.58 | 41 ms |
+| Buffered adaptive | 71.89% | 21.35% | 15.20 | 98 ms |
+| Extended buffering | 72.42% | 22.86% | 17.01 | 138 ms |
+| Adaptive offline | 72.93% | 23.46% | 17.77 | Offline |
+
+F1 is note-event precision/recall balance, not complete-song accuracy. All three adaptive seeds failed their advancement criteria. v3.4 remains the stronger offline reference on these recordings. Both model families had training exposure to the recording population; the comparison does not establish independent generalization or commercial readiness. Additional buffering produced limited gains. The development results are not directly comparable with the September open-string tests.
+
+### Score alignment exploration
+
+A hidden-note alignment test using two independently authored arrangements of Greensleeves and a real classical performance supported 44/70 hidden notes with the correct melody, 6/70 with a reversed melody and 17/70 with a rotated melody. Constructed timing and pitch errors were also tested; the study reports 10/12 intended matches. Accompaniment alignment is unreliable, and coincidental pitch matches remain a risk. No automatic grading or new training labels were approved.
+
+### Proposed next investigation — AE35X
+
+Two-stage interactive feedback: provisionally acknowledge acoustic attacks, then confirm pitch and musical validity as more evidence becomes available. Assess actual performance against independently maintained score expectations, rather than allowing expected notes to influence confirmations. Measure provisional and final feedback latency, incorrect confirmations, missed notes and corrections. This is a proposed research prototype, not an implemented live demonstration.
+
+### Academic boundaries
+
+The work is independently student-directed with AI-assisted implementation and analysis. No institutional endorsement or peer-reviewed publication is claimed. The research handoff reports 176 existing tests passed, two expected failures, 11 new regression tests passed, and 90 files sealed and rechecked; the legacy task registry does not recognize AE35W. These software checks do not demonstrate musical accuracy. Independent evaluation, annotation quality, licensing and performer/room diversity remain open requirements. No recordings or weights are provided in this public repository.

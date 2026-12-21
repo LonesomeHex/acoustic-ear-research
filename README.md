@@ -21,9 +21,9 @@ The archival photographs are **not** presented as training data, benchmark mater
 
 ## Research status
 
-**Early-stage / controlled characterization.** The first real-microphone baseline and a five-take repeatability experiment have been scored. Current work is focused on isolating repeatable false/unmatched predictions before any model-improvement claims are made.
+**Experimental transcription and interactive-feedback research (December 2026).** The project has progressed from frozen real-microphone baselines to controlled model studies, polyphonic note recognition and incremental audio replay. AE35W reports zero missed processing deadlines in controlled replay, but live microphone-to-display latency and independent transcription generalization remain unverified. Historical v3.4 remains the stronger offline comparison. A two-stage interactive-feedback demonstration is proposed, not deployed.
 
-Current public evidence includes a frozen real-microphone baseline, a five-take repeatability study, unmatched-prediction characterization, and a validated single-WAV transcription workflow. See [RESULTS.md](RESULTS.md).
+See [the public website](https://lonesomehex.github.io/acoustic-ear-research/) and [RESULTS.md](RESULTS.md) for the preserved September measurements, December same-recording comparison, reported timing data, limitations and proposed next investigation. The December findings are reported local development results; underlying run artifacts are not public.
 
 The public site intentionally distinguishes:
 

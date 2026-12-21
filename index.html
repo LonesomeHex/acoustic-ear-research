@@ -15,7 +15,7 @@
 <span><strong>Acoustic Ear</strong><small>music transcription research</small></span>
 </a>
 <nav aria-label="Primary navigation">
-<a href="#why">Why</a><a href="#setup">Setup</a><a href="#method">Method</a><a href="#evidence">Evidence</a><a href="#status">Status</a><a href="#archive">Archive</a>
+<a href="#progress">Research</a><a href="#why">Why</a><a href="#setup">Setup</a><a href="#method">Method</a><a href="#evidence">Evidence</a><a href="#status">Status</a><a href="#archive">Archive</a>
 <a class="github" href="https://github.com/LonesomeHex/acoustic-ear-research" target="_blank" rel="noreferrer">GitHub ↗</a>
 </nav>
 </header>
@@ -26,7 +26,7 @@
 <p class="eyebrow">REAL MUSIC · REAL RECORDINGS · MEASURABLE RESULTS</p>
 <h1>Teach the machine to <em>listen.</em></h1>
 <p class="lede">Acoustic Ear explores whether a computer can understand an unamplified musical performance from an ordinary microphone — beginning with acoustic guitar, but motivated by something larger than the instrument itself.</p>
-<div class="hero-actions"><a class="btn primary" href="#why">Why this matters ↓</a><a class="btn secondary" href="#status">See current work</a></div>
+<div class="hero-actions"><a class="btn primary" href="#why">Why this matters ↓</a><a class="btn secondary" href="#progress">Recent results</a></div>
 <div class="hero-facts" aria-label="Research principles">
 <span>01 / microphone first</span><span>02 / frozen baselines</span><span>03 / held-out tests</span><span>04 / no invented results</span>
 </div>
@@ -42,6 +42,39 @@
 <figcaption>Ella Fitzgerald · New York · 1946</figcaption>
 </figure>
 <div class="heritage-stamp"><small>THE HUMAN REFERENCE</small><b>rhythm · touch · timing · expression</b></div>
+</div>
+</section>
+
+<section class="section evidence latest-research" id="progress">
+<div class="section-title"><p class="eyebrow">Research update · December 2026</p><h2>From recorded notes to responsive feedback.</h2></div>
+<p class="evidence-intro">The project has moved from isolated pluck tests to controlled studies of polyphonic transcription, event decoding and incremental audio processing. AE35W explores how quickly acoustic evidence can reach an interactive interface, while preserving honest uncertainty about what was played.</p>
+<div class="latest-stats">
+<article><div class="result-big">87.85%</div><h3>Historical v3.4 F1</h3><p>Offline development comparison; not an independent benchmark.</p></article>
+<article><div class="result-big">0.64–0.74 ms</div><h3>Typical CPU processing</h3><p>Per 10 ms audio interval during controlled replay.</p></article>
+<article><div class="result-big">0</div><h3>Missed processing deadlines</h3><p>Across 47,498 intervals per mode in the reported replay test.</p></article>
+</div>
+<div class="research-panel">
+<h3>Accuracy versus feedback delay</h3>
+<p>Same development recordings and scoring rules. Bars represent note-event F1, not the percentage of whole songs correctly transcribed.</p>
+<div class="benchmark-chart" role="group" aria-label="Reported development note-event F1 by system">
+<div class="benchmark-row"><span>v3.4 offline</span><div class="bar-track"><div class="bar reference" style="width:87.85%"></div></div><strong>87.85%</strong><small>Offline</small></div>
+<div class="benchmark-row"><span>Previous raw model</span><div class="bar-track"><div class="bar" style="width:65.29%"></div></div><strong>65.29%</strong><small>99 ms</small></div>
+<div class="benchmark-row"><span>Causal adaptive</span><div class="bar-track"><div class="bar" style="width:70.36%"></div></div><strong>70.36%</strong><small>41 ms</small></div>
+<div class="benchmark-row"><span>Buffered adaptive</span><div class="bar-track"><div class="bar" style="width:71.89%"></div></div><strong>71.89%</strong><small>98 ms</small></div>
+<div class="benchmark-row"><span>Extended buffering</span><div class="bar-track"><div class="bar" style="width:72.42%"></div></div><strong>72.42%</strong><small>138 ms</small></div>
+</div>
+<p class="research-note"><strong>Limitations:</strong> reported local development measurements; recordings were present in both model families' training histories. Delays are software replay estimates, not measured microphone-to-display latency. No challenger met its advancement criteria. Independent evaluation and underlying run artifacts have not been publicly audited.</p>
+<a class="btn secondary" href="https://github.com/LonesomeHex/acoustic-ear-research/blob/main/RESULTS.md">Methods and detailed results ↗</a>
+</div>
+<div class="research-panel concept">
+<p class="eyebrow">Proposed research demonstration · AE35X</p><h3>Respond quickly. Confirm carefully.</h3>
+<p>A two-stage feedback design is being investigated: acknowledge possible attacks promptly, wait for sufficient pitch and timing evidence, then compare the confirmed performance with the score.</p>
+<div class="concept-flow">
+<div><small>Stage 1</small><h4>Possible attack</h4><p>Immediate visual acknowledgement without guessing the pitch.</p></div>
+<div><small>Stage 2</small><h4>Confirm notes</h4><p>Evaluate pitch, repeated attacks, chords and confidence.</p></div>
+<div><small>Assessment</small><h4>Compare with score</h4><p>Keep acoustic observations separate from expected tablature.</p></div>
+</div>
+<p class="research-note">This is a design concept, not a deployed live transcription demo or a validated product. Incorrect confirmations, missed notes, end-to-end latency and live reliability still need testing.</p>
 </div>
 </section>
 
@@ -124,7 +157,7 @@
 
 <section class="section evidence" id="evidence">
 <div class="section-title"><p class="eyebrow">03 / MEASURED EVIDENCE</p><h2>The baseline is allowed to look bad.</h2></div>
-<p class="evidence-intro">The project now has scored real-microphone experiments. These results are intentionally shown before any model adaptation so later improvements have a fixed reference. Scores below are conditional on intended pitch labels: attack onsets were human-reviewed, but the performed pitches were not independently verified.</p>
+<p class="evidence-intro">These September experiments preserve the first scored real-microphone baselines, before model adaptation. They are historical reference points, not directly comparable with the December development studies. Scores below are conditional on intended pitch labels: attack onsets were human-reviewed, but the performed pitches were not independently verified.</p>
 <div class="evidence-grid">
 <article>
 <span class="eyebrow">EXPERIMENT 001</span><h3>First real-mic baseline</h3>
@@ -155,19 +188,21 @@
 </section>
 
 <section class="section status" id="status">
-<div class="section-title"><p class="eyebrow">04 / CURRENT STATUS</p><h2>Characterize the failure before trying to fix it.</h2></div>
+<div class="section-title"><p class="eyebrow">04 / CURRENT STATUS</p><h2>Build on evidence, not assumptions.</h2></div>
 <div class="status-layout">
 <div class="status-list">
 <div class="complete"><span></span><b>Phase 0 research scaffold & provenance controls</b><small>Complete</small></div>
 <div class="complete"><span></span><b>Experiment 001 — frozen real-mic baseline</b><small>Scored</small></div>
 <div class="complete"><span></span><b>Experiment 002 — five-take repeatability</b><small>Scored</small></div>
 <div class="complete"><span></span><b>Single-WAV → JSON / CSV / MIDI workflow</b><small>Validated</small></div>
-<div class="active"><span></span><b>Experiment 005 — controlled failure isolation</b><small>Ready to record</small></div>
-<div class="queued"><span></span><b>Model comparison / adaptation / training</b><small>Not started</small></div>
+<div class="complete"><span></span><b>Controlled model and architecture investigations</b><small>Development studies</small></div>
+<div class="complete"><span></span><b>AE35W — incremental CPU replay</b><small>Tested locally</small></div>
+<div class="active"><span></span><b>Two-stage interactive feedback</b><small>Proposed</small></div>
+<div class="queued"><span></span><b>Independent evaluation and live microphone validation</b><small>Still required</small></div>
 </div>
 <div class="evidence-card">
-<span class="eyebrow">CURRENT QUESTION</span><h3>Why does G♯1 appear before the guitar is played?</h3>
-<p>Across five repeatability takes, 24 of 37 unmatched G♯1 predictions occurred entirely before the first reviewed guitar attack. The next controlled recordings separate room sound, instrument handling, damped strings, free-string resonance, and isolated notes before any threshold or model change is considered.</p>
+<span class="eyebrow">CURRENT QUESTION</span><h3>Can we keep offline accuracy while responding interactively?</h3>
+<p>AE35W demonstrates incremental processing speed in controlled replay. Accuracy is still the bottleneck: the stronger offline model recovered more complete chords. The next investigation separates immediate provisional feedback from confirmed note-level assessment.</p>
 </div>
 </div>
 </section>

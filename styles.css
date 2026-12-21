@@ -214,3 +214,22 @@ footer{max-width:var(--max);margin:auto;padding:32px 24px 55px;border-top:1px so
   footer{grid-template-columns:1fr;gap:18px;padding-left:18px;padding-right:18px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* December research update */
+.latest-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0}
+.latest-stats article,.research-panel{background:var(--panel);border:1px solid var(--line);padding:clamp(18px,3vw,32px)}
+.latest-stats h3{font-size:17px;margin:7px 0}
+.latest-stats p,.research-panel p{color:var(--soft);font-size:14px;margin:0 0 12px}
+.latest-stats .result-big{font-size:clamp(25px,3vw,39px);white-space:nowrap;letter-spacing:-.035em}
+.research-panel{margin:15px 0}.research-panel h3{font-size:clamp(22px,3vw,30px);letter-spacing:-.035em;margin:0 0 10px}
+.benchmark-chart{margin:24px 0;display:grid;gap:13px}
+.benchmark-row{display:grid;grid-template-columns:170px minmax(40px,1fr) 70px 80px;align-items:center;gap:12px;font-size:12px}
+.benchmark-row strong{font-variant-numeric:tabular-nums;text-align:right;color:var(--ink)}.benchmark-row small{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.bar-track{height:14px;background:var(--panel3);overflow:hidden;border:1px solid var(--line)}.bar{height:100%;background:var(--orange3)}.bar.reference{background:var(--orange2)}
+.research-note{padding:14px 0;border-top:1px solid var(--line);line-height:1.7}
+.concept-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:25px 0}
+.concept-flow>div{border:1px solid var(--line2);padding:20px;background:var(--panel2)}
+.concept-flow small{color:var(--orange2);font:650 11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em}
+.concept-flow h4{font-size:19px;margin:8px 0}.concept-flow p{margin:0}
+@media(max-width:760px){.latest-stats,.concept-flow{grid-template-columns:1fr}.benchmark-row{grid-template-columns:minmax(70px,1fr) minmax(40px,1fr) 55px 55px;gap:7px;font-size:11px}.latest-stats .result-big{white-space:normal}}
+@media(max-width:480px){.benchmark-row{grid-template-columns:1fr 58px 55px;gap:5px}.benchmark-row>span{grid-column:1/-1}.benchmark-row .bar-track{grid-column:1}.benchmark-row small{font-size:10px}}
